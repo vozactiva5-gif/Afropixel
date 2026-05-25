@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>AfroPixel SaaS | CRM & Gestão</title>
+
+<meta name="description" content="AfroPixel SaaS - Sistema CRM para gestão de clientes, vendas e negócios online.">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#070f1f;
+color:#fff;
+overflow-x:hidden;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+header{
+background:#0b152b;
+padding:20px 0;
+border-bottom:1px solid rgba(255,255,255,0.05);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:26px;
+font-weight:800;
+}
+
+.logo span{
+background:linear-gradient(90deg,#00ff88,#00aaff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.menu{
+display:flex;
+gap:20px;
+}
+
+.menu a{
+color:#cbd5e1;
+text-decoration:none;
+font-size:14px;
+}
+
+.menu a:hover{
+color:#00ff88;
+}
+
+.hero{
+padding:100px 0;
+text-align:center;
+background:radial-gradient(circle at top,#112042,#070f1f);
+}
+
+.hero h1{
+font-size:58px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.gradient{
+background:linear-gradient(90deg,#00ff88,#00aaff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:750px;
+margin:auto;
+line-height:1.8;
+color:#94a3b8;
+font-size:18px;
+}
+
+.buttons{
+margin-top:35px;
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 24px;
+border-radius:12px;
+text-decoration:none;
+font-weight:600;
+cursor:pointer;
+border:none;
+display:inline-block;
+transition:0.3s;
+}
+
+.btn-primary{
+background:linear-gradient(90deg,#00ff88,#00aaff);
+color:#07111f;
+}
+
+.btn-primary:hover{
+transform:translateY(-4px);
+}
+
+.btn-outline{
+border:1px solid rgba(255,255,255,0.2);
+color:#fff;
+background:transparent;
+}
+
+.btn-outline:hover{
+border-color:#00ff88;
+color:#00ff88;
+}
+
+section{
+padding:80px 0;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:40px;
+}
+
+.section-title h2{
+font-size:40px;
+}
+
+.section-title p{
+color:#94a3b8;
+margin-top:10px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.card{
+background:#0f1b33;
+padding:22px;
+border-radius:18px;
+border:1px solid rgba(255,255,255,0.06);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:#00aaff;
+}
+
+.card p{
+color:#94a3b8;
+line-height:1.6;
+}
+
+.auth-box{
+max-width:420px;
+margin:auto;
+background:#0f1b33;
+padding:25px;
+border-radius:18px;
+border:1px solid rgba(255,255,255,0.06);
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#07111f;
+color:#fff;
+outline:none;
+}
+
+.dashboard{
+display:none;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-bottom:25px;
+}
+
+.stat{
+background:#0f1b33;
+padding:20px;
+border-radius:14px;
+text-align:center;
+}
+
+.stat h2{
+background:linear-gradient(90deg,#00ff88,#00aaff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+font-size:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid rgba(255,255,255,0.08);
+font-size:14px;
+}
+
+th{
+color:#00ff88;
+text-align:left;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+text-decoration:none;
+color:#fff;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#94a3b8;
+border-top:1px solid rgba(255,255,255,0.05);
+margin-top:50px;
+}
+
+@media(max-width:900px){
+.grid,.stats{grid-template-columns:1fr;}
+.hero h1{font-size:36px;}
+.menu{display:none;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo"><span>A</span>froPixel SaaS</div>
+<div class="menu">
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#login">Login</a>
+</div>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="inicio">
+<div class="container">
+
+<h1>AfroPixel <span class="gradient">SaaS CRM</span></h1>
+
+<p>Sistema profissional para gestão de clientes, vendas e crescimento de negócios online.</p>
+
+<div class="buttons">
+<a class="btn btn-primary" href="#login">Começar</a>
+<a class="btn btn-outline" href="https://wa.me/258869187288" target="_blank">WhatsApp</a>
+</div>
+
+</div>
+</section>
+
+<section id="servicos">
+<div class="container">
+
+<div class="section-title">
+<h2>Funcionalidades</h2>
+<p>Sistema SaaS completo</p>
+</div>
+
+<div class="grid">
+
+<div class="card"><h3>CRM</h3><p>Gestão de clientes em tempo real.</p></div>
+<div class="card"><h3>Dashboard</h3><p>Estatísticas de vendas.</p></div>
+<div class="card"><h3>Cloud</h3><p>Base de dados online.</p></div>
+
+</div>
+
+</div>
+</section>
+
+<section id="login">
+<div class="container">
+
+<div class="section-title">
+<h2>Login Sistema</h2>
+</div>
+
+<div class="auth-box" id="authBox">
+
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Senha">
+
+<button class="btn btn-primary" onclick="login()">Entrar</button>
+<button class="btn btn-outline" onclick="registerUser()">Criar Conta</button>
+
+</div>
+
+<div class="dashboard" id="dashboard">
+
+<div class="stats">
+<div class="stat"><h2 id="c1">0</h2><p>Clientes</p></div>
+<div class="stat"><h2 id="c2">0 MT</h2><p>Vendas</p></div>
+<div class="stat"><h2>Online</h2><p>Status</p></div>
+</div>
+
+<div class="card">
+
+<input id="name" placeholder="Nome">
+<input id="phone" placeholder="Telefone">
+<input id="service" placeholder="Serviço">
+<input id="amount" placeholder="Valor MT">
+
+<button class="btn btn-primary" onclick="addClient()">Adicionar</button>
+
+<table>
+<thead>
+<tr><th>Nome</th><th>Telefone</th><th>Serviço</th><th>Valor</th></tr>
+</thead>
+<tbody id="table"></tbody>
+</table>
+
+</div>
+
+<button class="btn btn-outline" onclick="logout()">Sair</button>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 AfroPixel SaaS
+</footer>
+
+<a class="whatsapp" href="https://wa.me/258869187288" target="_blank">💬</a>
+
+<script>
+
+const firebaseConfig = {
+apiKey: "SUA_API_KEY",
+authDomain: "SEU_PROJECT.firebaseapp.com",
+projectId: "SEU_PROJECT",
+storageBucket: "SEU_PROJECT.appspot.com",
+messagingSenderId: "SEU_ID",
+appId: "SEU_APP"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const authBox = document.getElementById("authBox");
+const dashboard = document.getElementById("dashboard");
+
+function registerUser(){
+const email = document.getElementById("email").value;
+const pass = document.getElementById("password").value;
+auth.createUserWithEmailAndPassword(email,pass);
+}
+
+function login(){
+const email = document.getElementById("email").value;
+const pass = document.getElementById("password").value;
+auth.signInWithEmailAndPassword(email,pass);
+}
+
+function logout(){auth.signOut();}
+
+auth.onAuthStateChanged(user=>{
+if(user){
+authBox.style.display="none";
+dashboard.style.display="block";
+load();
+}else{
+authBox.style.display="block";
+dashboard.style.display="none";
+}
+});
+
+function addClient(){
+
+const name=document.getElementById("name").value;
+const phone=document.getElementById("phone").value;
+const service=document.getElementById("service").value;
+const amount=document.getElementById("amount").value;
+
+db.collection("clients").add({
+name,phone,service,amount,
+userId:auth.currentUser.uid,
+created:new Date()
+});
+
+}
+
+function load(){
+
+db.collection("clients")
+.where("userId","==",auth.currentUser.uid)
+.onSnapshot(snap=>{
+
+let html="";
+let total=0;
+let count=0;
+
+snap.forEach(d=>{
+const c=d.data();
+count++;
+total+=Number(c.amount||0);
+
+html+=`<tr>
+<td>${c.name}</td>
+<td>${c.phone}</td>
+<td>${c.service}</td>
+<td>${c.amount}</td>
+</tr>`;
+});
+
+document.getElementById("table").innerHTML=html;
+document.getElementById("c1").innerText=count;
+document.getElementById("c2").innerText=total+" MT";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
